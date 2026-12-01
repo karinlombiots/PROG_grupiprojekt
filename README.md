@@ -52,7 +52,9 @@ LICENSE	Projekti litsents.
 
 
 5. Programmi käivitamine Thonnys
+
 5.1. Projekti allalaadimine
+
 1. Ava projekti GitHubi repositoorium.
 2. Vali Code → Download ZIP.
 3. Paki ZIP-fail lahti.
