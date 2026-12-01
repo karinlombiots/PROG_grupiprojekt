@@ -1,6 +1,5 @@
-# PROG_grupiprojekt
+# Töögraafiku automaatne ümberkujundamine
 LTAT.03.001 aine grupiprojekt
-Töögraafiku automaatne ümberkujundamine
 1. Projekti eesmärk
 Projekti eesmärk on automatiseerida Exceli formaadis töögraafiku ümberkujundamine, et vähendada käsitsi tehtavat tööd ning muuta igapäevase töökorralduse jälgimine mugavamaks.
 
