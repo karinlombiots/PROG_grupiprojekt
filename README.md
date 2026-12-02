@@ -16,6 +16,10 @@ Programmi põhifunktsionaalsus:
 - Tuvastada ja lisada asendajaid.
 - Töögraafiku koostamine. Programm paigutab töötajate nimed ja tööajad kuupäevade ning tööülesannete kategooriate järgi uude tabelisse. 
 - Tulemuste salvestamine. Programm salvestab uue töögraafiku Exceli failina.
+- Pärast uue Exceli töögraafiku salvestamist küsib programm Thonny Shellis töötaja nime.
+- Seejärel küsib programm töötaja nime, Sisesta töötaja nimi nii, nagu see on algses töögraafikus. Suur- ja väiketähtedel pole vahet. Kui nime ees on kategooriatähis `R` või `C`, sisesta ainult nimi.
+- Programm kuvab valitud kuu töövahetuste kuupäevad, kellaajad ja kestused ning tööpäevade arvu ja töötundide summa.
+- Järgmise töötaja andmete vaatamiseks sisesta tema nimi. Päringu lõpetamiseks sisesta `0`.
   
 # Programmi kasutamiseks ettevalmistamine
 
@@ -44,6 +48,8 @@ flowchart LR
 2. Ava projekti alamkaustas konverteerija asuv fail main.py.
 3. **Veendu, et algne Exceli fail ja ülejäänud Pythoni failid asuvad samas kaustas**.
 4. Käivita programm, vajutades klahvi F5 või rohelist käivitusnuppu.
+5. Pärast graafiku salvestamist sisesta Thonny Shellis töötaja nimi. Programm kuvab tema töövahetused ning valitud kuu tööpäevade arvu ja töötundide summa.
+6. Järgmise töötaja andmete vaatamiseks sisesta tema nimi. Programmi lõpetamiseks sisesta 0.
 
 # Programmi kasutamine
    
@@ -53,6 +59,8 @@ Pärast programmi käivitamist tuleb Thonny Shellis sisestada järgmised andmed:
 - Graafiku aasta:	2025
 
 Pärast andmete sisestamist koostab programm automaatselt **uue Exceli töögraafiku**.
+
+Seejärel küsib programm tööta
 
 # Programmi väljund
 Uus Exceli fail salvestatakse alamkausta konverteerija.
