@@ -27,11 +27,11 @@ Programmi käivitamine koosneb viiest etapist, mis hõlmavad projekti allalaadim
 
 ```mermaid
 flowchart LR
-    A["1. Laadi projekt alla<br/>GitHub → Download ZIP"]
-    B["2. Paigalda teegid<br/>pandas ja openpyxl"]
-    C["3. Käivita programm<br/>main.py → F5"]
-    D["4. Sisesta andmed<br/>Faili nimi, kuu ja aasta"]
-    E["5. Ava väljundfail<br/>Uus Exceli töögraafik"]
+    A[" Laadi projekt alla<br/>GitHub → Download ZIP"]
+    B[" Paigalda teegid<br/>pandas ja openpyxl"]
+    C[" Käivita programm<br/>main.py → F5"]
+    D[" Sisesta andmed<br/>Faili nimi, kuu ja aasta"]
+    E[" Ava väljundfail<br/>Uus Exceli töögraafik"]
 
     A --> B --> C --> D --> E
 ```
