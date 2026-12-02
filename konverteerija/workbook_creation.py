@@ -47,10 +47,10 @@ def create_workbook(month):
 
 
 def write_day(ws, start_row, day, weekday, shifts):
-    # töötajate eraldamine kategooriate järgi
+    # Töötajate eraldamine kategooriate järgi
     regular, compounding, other_special, night = separate_employees(shifts)
 
-    # nädalapäeva lühendi korrastamine
+    # Nädalapäeva lühendi korrastamine
     weekday = str(weekday).strip().upper()[0]
 
     # # Ühele reale mahub kaks tavatöötajat. Paaritu arvu korral läheb viimasele töötajale vaja eraldi rida. Iga päeva jaoks jätame vähemalt ühe rea.
@@ -92,7 +92,7 @@ def write_day(ws, start_row, day, weekday, shifts):
                 regular_list[second][1].replace("--", "-").replace(".", ":")
             )
 
-        # öövahetus
+        # Öövahetus
         if i < len(night_list):
             ws.cell(row, 7, night_list[i][0])
             ws.cell(
@@ -100,7 +100,7 @@ def write_day(ws, start_row, day, weekday, shifts):
                 night_list[i][1].replace("--", "-").replace(".", ":")
             )
 
-        # ravimivalmistajad
+        # Ravimivalmistajad
         if i < len(compounding_list):
             ws.cell(row, 9, compounding_list[i][0])
             ws.cell(
@@ -226,7 +226,7 @@ def generate_schedule(df, aasta, kuu):
             weekday,
             shifts
         )
-        # current_row näitab järgmise päeva algusrida. Praeguse päeva viimane rida on sellest ühe võrra eespool.
+        # Current_row näitab järgmise päeva algusrida. Praeguse päeva viimane rida on sellest ühe võrra eespool.
         format_day(ws, start_row, current_row - 1) 
 
     format_headers(ws)
