@@ -15,13 +15,13 @@ def create_workbook(month):
 
     ws.title = month
 
-    # Month heading
+    # Kuu
     ws.merge_cells("A1:D1")
     ws["A1"] = month.upper()
     ws["A1"].font = Font(bold=True, size=11)
     ws["A1"].alignment = Alignment(horizontal="center")
 
-    # Column headings
+    # Veerupealkirjad
     ws.merge_cells("A2:B2")
     ws["A2"] = "Päev"
 
@@ -36,7 +36,7 @@ def create_workbook(month):
     ws.merge_cells("K2:L2")
     ws["K2"] = "Taga/eri"
 
-    # Center the column headings
+    # Joonda veerupealkirjad keskele
     for cell in ws[2]:
         cell.alignment = Alignment(horizontal="center")
 
@@ -47,34 +47,34 @@ def create_workbook(month):
 
 
 def write_day(ws, start_row, day, weekday, shifts):
-    # Separate employees into their categories
+    # töötajate eraldamine kategooriate järgi
     regular, compounding, other_special, night = separate_employees(shifts)
 
-    # Clean up the weekday abbreviation
+    # nädalapäeva lühendi korrastamine
     weekday = str(weekday).strip().upper()[0]
 
-    # Determine how many rows the day needs
+    # # Ühele reale mahub kaks tavatöötajat. Paaritu arvu korral läheb viimasele töötajale vaja eraldi rida. Iga päeva jaoks jätame vähemalt ühe rea.
     num_rows = max(1, (len(regular) + 1) // 2)
 
-    # Write the day and date
+    # Nädalapäev ja kuupäev
     ws.cell(start_row, 1, weekday)
     ws.cell(start_row, 2, int(day))
 
-    # Center weekday and date
+    # Joonda nädalapäev ja kuupäev keskele
     ws.cell(start_row, 1).alignment = Alignment(horizontal="center")
     ws.cell(start_row, 2).alignment = Alignment(horizontal="center")
 
-    # Convert dictionaries into lists
+    # Iga järjendi element on paar (töötaja nimi, vahetuse kellaaeg). Järjendist saab töötaja andmed kätte indeksi järgi.
     regular_list = list(regular.items())
     night_list = list(night.items())
     compounding_list = list(compounding.items())
     special_list = list(other_special.items())
 
-    # Write employees into their respective columns
+    # Kirjuta töötajate nimed vastavatesse veergudesse
     for i in range(num_rows):
         row = start_row + i
 
-        # Regular employees: two per row
+        # Tavatöötajad kahekaupa reale
         first = i * 2
         second = first + 1
 
@@ -82,7 +82,7 @@ def write_day(ws, start_row, day, weekday, shifts):
             ws.cell(row, 3, regular_list[first][0])
             ws.cell(
                 row, 4,
-                regular_list[first][1].replace("--", "-").replace(".", ":")
+                regular_list[first][1].replace("--", "-").replace(".", ":") # Ühtlusta kellaaegade kirjapilt, näiteks 8.00--16.00 → 8:00-16:00
             )
 
         if second < len(regular_list):
@@ -92,7 +92,7 @@ def write_day(ws, start_row, day, weekday, shifts):
                 regular_list[second][1].replace("--", "-").replace(".", ":")
             )
 
-        # Night shift
+        # öövahetus
         if i < len(night_list):
             ws.cell(row, 7, night_list[i][0])
             ws.cell(
@@ -100,7 +100,7 @@ def write_day(ws, start_row, day, weekday, shifts):
                 night_list[i][1].replace("--", "-").replace(".", ":")
             )
 
-        # Compounding employees
+        # ravimivalmistajad
         if i < len(compounding_list):
             ws.cell(row, 9, compounding_list[i][0])
             ws.cell(
@@ -108,7 +108,7 @@ def write_day(ws, start_row, day, weekday, shifts):
                 compounding_list[i][1].replace("--", "-").replace(".", ":")
             )
 
-        # Special employees
+        # Erikategooria töötajad
         if i < len(special_list):
             ws.cell(row, 11, special_list[i][0])
             ws.cell(
@@ -116,11 +116,12 @@ def write_day(ws, start_row, day, weekday, shifts):
                 special_list[i][1].replace("--", "-").replace(".", ":")
             )
 
-    # Return the starting row for the next day
+    # Tagasta järgmise päeva esimese rea number
     return start_row + num_rows
 
 
 def format_day(ws, start_row, end_row):
+    # Lisa päeva ümber ääris ja eralda veerupaarid püstjoontega.
     thin = Side(style="thin")
 
     for row in range(start_row, end_row + 1):
@@ -139,7 +140,7 @@ def format_headers(ws):
     thin = Side(style="thin")
     no_side = Side(style=None)
 
-    # Fix the border around the merged month heading
+    # Paranda ühendatud kuu pealkirjalahtri ääris
     ws.unmerge_cells("A1:D1")
 
     for col in range(1, 5):
@@ -153,7 +154,7 @@ def format_headers(ws):
     ws.merge_cells("A1:D1")
     ws["A1"].alignment = Alignment(horizontal="center")
 
-    # Borders around row 2
+    # Teise rea äärised
     for col in range(1, 13):
         cell = ws.cell(2, col)
 
@@ -164,7 +165,7 @@ def format_headers(ws):
             bottom=thin
         )
 
-    # Heading alignment rules
+    # Pealkirjade joondamise reeglid
     ws["G2"] = "ÖÖ"
     ws["G2"].alignment = Alignment(horizontal="left")
 
@@ -173,6 +174,7 @@ def format_headers(ws):
 
 
 def format_schedule(ws):
+    # Joonda nimed vasakule, kellaajad paremale ning nädalapäev ja kuupäev keskele.
     ws.column_dimensions["A"].width = 3.30
     ws.column_dimensions["B"].width = 3.30
 
@@ -193,28 +195,28 @@ def format_schedule(ws):
 
 
 def generate_schedule(df, aasta, kuu):
-    # Create the workbook
+    # Loo Exceli töövihik
     wb, ws = create_workbook(kuu)
 
-    # The schedule starts on row 3
+    # Töögraafik algab kolmandalt realt
     current_row = 3
 
-    # Go through every day in the original spreadsheet
+    # Käi algses tabelis kõik päevad läbi.
     for _, source_row in df.iterrows():
         day = source_row["KP"]
         weekday = source_row["NP"]
 
-        # Skip empty rows
+        # Jäta tühjad read vahele
         if pd.isna(day):
             continue
 
-        # Get all shifts for this day
+        # Leia kõik selle päeva töövahetused
         shifts = get_daily_shifts(df, day)
 
         if shifts is None:
             continue
 
-        # Write the day's schedule
+        # Kirjuta päeva töögraafik tabelisse
         start_row = current_row
 
         current_row = write_day(
@@ -224,13 +226,13 @@ def generate_schedule(df, aasta, kuu):
             weekday,
             shifts
         )
-
-        format_day(ws, start_row, current_row - 1)
+        # current_row näitab järgmise päeva algusrida. Praeguse päeva viimane rida on sellest ühe võrra eespool.
+        format_day(ws, start_row, current_row - 1) 
 
     format_headers(ws)
     format_schedule(ws)
 
-    # Save the finished workbook
+    # Salvesta valmis töövihik
     faili_asukoht = Path(__file__).parent / f"Uus {aasta}_{kuu}.xlsx"
     wb.save(faili_asukoht)
     print(f"Graafik salvestatud: {faili_asukoht}")
