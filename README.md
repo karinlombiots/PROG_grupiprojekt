@@ -73,8 +73,8 @@ Valminud töögraafiku saab avada Excelis.
 - Töötajate kategoriseerimine põhineb programmis määratud nimekirjadel ja kategooriatähistel.
 
   # Autorid
-- Karin Lombiots
-- Liis Meier
+  Karin Lombiots
+  Liis Meier
 
 
 
