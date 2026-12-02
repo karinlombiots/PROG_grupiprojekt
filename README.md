@@ -42,7 +42,7 @@ flowchart LR
 
 1. Vali Thonny menüüst File → Open.
 2. Ava projekti alamkaustas konverteerija asuv fail main.py.
-3.**Veendu, et algne Exceli fail ja ülejäänud Pythoni failid asuvad samas kaustas**.
+3. **Veendu, et algne Exceli fail ja ülejäänud Pythoni failid asuvad samas kaustas**.
 4. Käivita programm, vajutades klahvi F5 või rohelist käivitusnuppu.
 
 # Programmi kasutamine
