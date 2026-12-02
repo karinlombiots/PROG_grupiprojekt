@@ -5,6 +5,7 @@ LTAT.03.001 aine grupiprojekt
 # Programmi eesmärk
 
 Programmi eesmärk on automatiseerida Excelis koostatud töötajapõhise töögraafiku teisendamine kuupäevapõhiseks vaateks, et parendada töögraafiku jälgimist. Programm liigitab töövahetused etteantud tähiste põhjal ning koondab töötajate nimed ja tööajad vastavatesse kategooriatesse.
+Soovi korral saab töötaja nime järgi vaadata tema töövahetuste kuupäevi ja kellaaegu ning valitud kuu tööpäevade arvu ja töötundide summat.
 
 # Programmi kirjeldus 
 
@@ -17,7 +18,7 @@ Programmi põhifunktsionaalsus:
 - Töögraafiku koostamine. Programm paigutab töötajate nimed ja tööajad kuupäevade ning tööülesannete kategooriate järgi uude tabelisse. 
 - Tulemuste salvestamine. Programm salvestab uue töögraafiku Exceli failina.
 - Pärast uue Exceli töögraafiku salvestamist küsib programm Thonny Shellis töötaja nime.
-- Seejärel küsib programm töötaja nime, Sisesta töötaja nimi nii, nagu see on algses töögraafikus. Suur- ja väiketähtedel pole vahet. Kui nime ees on kategooriatähis `R` või `C`, sisesta ainult nimi.
+-Soovi korral saad vaadata konkreetse töötaja töövahetusi. Selleks vasta programmi küsimusele jah ja sisesta töötaja nimi nii, nagu see on algses töögraafikus. Suur- ja väiketähtedel pole vahet. Kui nime ees on kategooriatähis R või C, sisesta ainult töötaja nimi.
 - Programm kuvab valitud kuu töövahetuste kuupäevad, kellaajad ja kestused ning tööpäevade arvu ja töötundide summa.
 - Järgmise töötaja andmete vaatamiseks sisesta tema nimi. Päringu lõpetamiseks sisesta `0`.
   
@@ -48,8 +49,9 @@ flowchart LR
 2. Ava projekti alamkaustas konverteerija asuv fail main.py.
 3. **Veendu, et algne Exceli fail ja ülejäänud Pythoni failid asuvad samas kaustas**.
 4. Käivita programm, vajutades klahvi F5 või rohelist käivitusnuppu.
-5. Pärast graafiku salvestamist sisesta Thonny Shellis töötaja nimi. Programm kuvab tema töövahetused ning valitud kuu tööpäevade arvu ja töötundide summa.
-6. Järgmise töötaja andmete vaatamiseks sisesta tema nimi. Programmi lõpetamiseks sisesta 0.
+5. Pärast graafiku salvestamist küsib programm Thonny , kas soovid töögraafikut vaadata ainult ühe töötaja kohta. Otsingu alustamiseks sisesta jah ja seejärel töötaja nimi.
+7. Programm kuvab tema töövahetused ning valitud kuu tööpäevade arvu ja töötundide summa. Kui soovid otsingu vahele jätta, sisesta ei.
+8. Järgmise töötaja andmete vaatamiseks sisesta tema nimi. Programmi lõpetamiseks sisesta 0.
 
 # Programmi kasutamine
    
@@ -60,9 +62,40 @@ Pärast programmi käivitamist tuleb Thonny Shellis sisestada järgmised andmed:
 
 Pärast andmete sisestamist koostab programm automaatselt **uue Exceli töögraafiku**.
 
-Seejärel küsib programm tööta
+Seejärel küsib programm, kas soovid as soovid töötaja töövahetusi vaadata.
+
+Kas soovid vaadata töötaja töövahetusi? (jah/ei): jah
+
+Sisesta töötaja nimi (lõpetamiseks 0): Radium
+1. detsember: 16-24 (8.0 h)
+2. detsember: 10-22 (12.0 h)
+7. detsember: 10-22 (12.0 h)
+8. detsember: 16-24 (8.0 h)
+12. detsember: 10-22 (12.0 h)
+13. detsember: 12-23 (11.0 h)
+14. detsember: 16-24 (8.0 h)
+17. detsember: 10-22 (12.0 h)
+18. detsember: 16-24 (8.0 h)
+21. detsember: 12-23 (11.0 h)
+22. detsember: 16-24 (8.0 h)
+23. detsember: 16-24 (8.0 h)
+26. detsember: 16-24 (8.0 h)
+27. detsember: 12-23 (11.0 h)
+28. detsember: 16-24 (8.0 h)
+30. detsember: 16-24 (8.0 h)
+
+Tööpäevi kokku: 16
+Töötunde kokku: 153.0
+
+Sisesta töötaja nimi (lõpetamiseks 0): 0
+
+
+Kas soovid vaadata töötaja töövahetusi? (jah/ei): Ei 
+
+Programm lõpetab töötamise
 
 # Programmi väljund
+
 Uus Exceli fail salvestatakse alamkausta konverteerija.
 
 Väljundfaili nimi moodustatakse kasutaja sisestatud aasta ja kuu põhjal.
