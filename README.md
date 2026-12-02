@@ -24,7 +24,7 @@ Programmi põhifunktsionaalsus:
   
 # Programmi kasutamiseks ettevalmistamine
 
-- Programmi käivitamiseks kasutatakse Thonny tarkvara.
+- Programmi käivitamiseks kasutatakse Thonny tarkvara, kuid saab ka näiteks VS Code'is.
 - Andmetöötluseks kasutatakse teeki pandas.
 - Exceli failide loomiseks, muutmiseks ja vormindamiseks kasutatakse teeki openpyxl.
 
@@ -56,7 +56,7 @@ flowchart LR
 # Programmi kasutamine
    
 Pärast programmi käivitamist tuleb Thonny Shellis sisestada järgmised andmed:
-- Konverteeritavgraafik: Detsember2025.xlsx
+- Konverteeritav graafik: Detsember2025.xlsx
 - Graafiku kuu:	Detsember
 - Graafiku aasta:	2025
 
