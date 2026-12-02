@@ -72,9 +72,9 @@ Valminud töögraafiku saab avada Excelis.
 - Öövahetusena käsitletakse kell 22.00 algavaid vahetusi.
 - Töötajate kategoriseerimine põhineb programmis määratud nimekirjadel ja kategooriatähistel.
 
-  # Autorid
-  Karin Lombiots
-  Liis Meier
+# Autorid
+- Karin Lombiots
+- Liis Meier
 
 
 
